@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <title>ASM 532 Intro to Ag Informatics</title>
+
+  <link rel="stylesheet" href="../revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../revealjs/dist/reveal.css">
+  <link rel="stylesheet" href="../revealjs/dist/theme/white.css">
+
+  <!-- Theme used for syntax highlighted code -->
+  <link rel="stylesheet" href="../revealjs/plugin/highlight/monokai.css">
+
+  <!-- Ankita's theme overrides-->
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<!--
+    LECTURE 6.2, built 2026-11-09 from the lean M6 harvest outline (section C) and her note on it: "in class
+    activities always run long, let's send majority of these materials to 6.1 and save most time for the activity
+    itself." So this deck is short: one recap slide, then the activity (E8, her answer: "in-class will be the
+    requirements build-out"), with a paired cognitive walkthrough as the evidence step (E3, held: "my current
+    inclination"). Handout: handouts/handout-walkthrough-requirements.html. All slide text is Claude-drafted unless
+    marked; [ANKITA] marks what she supplies.
+  -->
+
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <div class="footer">
+        Purdue ASM 532 &middot; ankita@purdue.edu
+      </div>
+
+      <!--
+          Do not EDIT ABOVE ------------------------------------------------------------
+        -->
+
+      <!--
+          TITLE SLIDE
+        -->
+      <section>
+        <img src="img/m6-axilab-logo.png" width="200px" alt="AxiLab and Purdue University logos" />
+        <h1>Specifying a Feature</h1>
+
+        <p>
+          Module 6 - Software Engineering<br />
+          Lecture 6.2 <br /><br />
+          ASM 532, Introduction to Ag Informatics<br />
+          Ankita Raturi, ankita@purdue.edu<br />
+        </p>
+      </section>
+
+      <!--
+          OUTLINE SLIDE
+        -->
+      <section>
+        <h2>Lecture Outline</h2>
+        <p class="text-medium blue">Lab 6, Part 1: find a feature in someone else's eyes, and specify it</p>
+
+        <ol class="fragment text-medium">
+          <li>Recap: writing a requirement</li><br />
+
+          <li>Activity: walkthrough and requirements build-out
+            <ul class="text-small no-bullets">
+              <li>Design methods: cognitive walkthrough, EARS, MoSCoW</li>
+            </ul>
+          </li><br />
+
+          <li>Lab 6: what's next</li>
+        </ol>
+        <p class="fragment green">Goal: Leave with a feature, and requirements your partner could test.</p>
+      </section>
+
+      <!--
+          VARIABLE CONTENT BEGINS
+        -->
+
+      <!-- Recap of L6.1 in one slide: EARS + the table's columns. -->
+      <section>
+        <h2>Recap: a requirement you can build from</h2>
+        <p class="text-medium"><b>When</b> <i>trigger</i>, the <i>system</i> shall <i>response</i>.</p>
+        <table class="text-small">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Requirement (EARS)</th>
+              <th>FR / NFR</th>
+              <th>Evidence</th>
+              <th>Priority</th>
+              <th>Acceptance check</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>R1</td>
+              <td>When the operator marks an operation for follow-up, the system shall show a "Follow up" label on that
+                operation in the operations list.</td>
+              <td>FR</td>
+              <td>walkthrough</td>
+              <td>Must</td>
+              <td>Code test: the list shows the label</td>
+            </tr>
+          </tbody>
+        </table>
+        <ul class="text-medium">
+          <li class="fragment"><b>What</b>, not how</li>
+          <li class="fragment"><b>Evidence:</b> a real user, a real need</li>
+          <li class="fragment"><b>Testable:</b> someone else could check it</li>
+        </ul>
+      </section>
+
+      <!-- The activity at a glance. Times from the outline's proposal. -->
+      <section>
+        <h2>Today's activity</h2>
+        <p class="text-medium">Graded in-class activity. Handout: <a
+            href="handouts/handout-walkthrough-requirements.html">walkthrough and requirements</a></p>
+        <table class="text-medium">
+          <tbody>
+            <tr class="fragment">
+              <td><b>Part 1</b></td>
+              <td>Pairs, ~20 min</td>
+              <td>Walk through your partner's app</td>
+            </tr>
+            <tr class="fragment">
+              <td><b>Part 2</b></td>
+              <td>Alone, ~20 min</td>
+              <td>Pick one feature; write its requirements</td>
+            </tr>
+            <tr class="fragment">
+              <td><b>Part 3</b></td>
+              <td>Pairs, ~10 min</td>
+              <td>Swap: could your partner test them?</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="fragment text-medium red">Your sheet is Lab 6, STEPs 1-2: the start of your spec's section 6.</p>
+      </section>
+
+      <!-- Part 1. The four questions are NN/g's wording of the cognitive walkthrough, verbatim. -->
+      <section>
+        <h2>Part 1: walk through your partner's app</h2>
+        <p class="text-medium">Use their app for the use case in their spec (section 1), one step at a time. At each
+          step, answer out loud:</p>
+        <ol class="text-medium">
+          <li>Will users try to achieve the right result?</li>
+          <li>Will users notice that the correct action is available?</li>
+          <li>Will users associate the correct action with the result they're trying to achieve?</li>
+          <li>After the action is performed, will users see that progress is made toward the goal?</li>
+        </ol>
+        <p class="fragment text-medium red">Owner: write it all down. Don't help, don't explain. Then swap.</p>
+        <p class="cite"><a href="https://www.nngroup.com/articles/cognitive-walkthroughs/">Evaluate Interface
+            Learnability with Cognitive Walkthroughs</a>, Nielsen Norman Group</p>
+      </section>
+
+      <!-- Part 2. The scope rules are the Lab 6 README's (E2: at most 3 new models). -->
+      <section>
+        <h2>Part 2: one feature, and its requirements</h2>
+        <ul class="text-medium">
+          <li>Pick <b>one</b> feature your walkthrough points to: your app's "special sauce"</li>
+          <li class="fragment">Write it as <b>F0</b>: what can a user do that they can't now? Which observation does it
+            answer?</li>
+          <li class="fragment">Then its requirements, in EARS. Start with the Musts.</li>
+        </ul>
+        <p class="fragment text-medium blue">Keep it small: at most 3 new models. The spec and the checking are the
+          work.</p>
+        <p class="fragment text-small">Full set, for the lab: 3-5 Musts, at least 1 NFR, at least 1 Won't.</p>
+      </section>
+
+      <!-- Part 3: the "paper spec swap" idea (Cowork, full outline B5b), reduced to one question. -->
+      <section>
+        <h2>Part 3: swap and test</h2>
+        <p class="text-medium">Read your partner's requirements. For each one:</p>
+        <p class="text-massive blue">Could you test this, as written?</p>
+        <ul class="text-medium">
+          <li class="fragment">If not, write why: too vague? Two requirements in one? Says <i>how</i>, not
+            <i>what</i>?
+          </li>
+          <li class="fragment">Owner: fix them before you leave.</li>
+        </ul>
+      </section>
+
+      <!-- What's next, from the Lab 6 README. -->
+      <section>
+        <h2>Lab 6: what's next</h2>
+        <ol class="text-medium">
+          <li>Hand in your sheet (the activity)</li>
+          <li class="fragment">Copy it into your spec's section 6, and finish the set</li>
+          <li class="fragment">Break the feature into tasks: section 7 (STEP 3)</li>
+          <li class="fragment">Build, one task at a time (STEPs 4-5)</li>
+        </ol>
+        <p class="fragment text-medium red">Next lecture (6.3): testing, and your partner tries your feature. Keep them
+          in mind!</p>
+      </section>
+
+      <!--
+          VARIABLE CONTENT ENDS
+        -->
+
+      <!--
+          Do not EDIT BELOW ------------------------------------------------------------
+        -->
+
+      <!--
+          CLOSING SLIDE — license
+        -->
+      <section>
+        <h2>License</h2>
+        <ul class="no-bullets text-small">
+          <li>
+            <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+              <img class="no-border" alt="Creative Commons License"
+                src="https://licensebuttons.net/l/by-nc-sa/4.0/80x15.png" />
+            </a><br />
+            <span property="dct:title">Introduction to Agricultural Informatics Course</span> by
+            <a href="https://github.com/ag-informatics/ag-informatics-course" property="cc:attributionName"
+              rel="cc:attributionURL">Ankita Raturi, Purdue University</a>
+            is licensed under a
+            <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons
+              Attribution-NonCommercial-ShareAlike 4.0 International License.</a><br /><br />
+          </li>
+          <li class="align-left">You are free to:
+            <ul class="text-small">
+              <li>Share — copy and redistribute the material in any medium or format</li>
+              <li>Adapt — remix, transform, and build upon the material</li>
+            </ul>
+          </li>
+          <li class="align-left">Under the following terms:
+            <ul class="text-small">
+              <li>Attribution — You must give appropriate credit, provide a link to the license, and indicate if changes
+                were made. You may do so in any reasonable manner, but not in any way that suggests the licensor
+                endorses you or your use.</li>
+              <li>NonCommercial — You may not use the material for commercial purposes.</li>
+              <li>ShareAlike — If you remix, transform, or build upon the material, you must distribute your
+                contributions under the same license as the original.</li>
+              <li>No additional restrictions — You may not apply legal terms or technological measures that legally
+                restrict others from doing anything the license permits.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="../revealjs/dist/reveal.js"></script>
+  <script src="../revealjs/plugin/notes/notes.js"></script>
+  <script src="../revealjs/plugin/markdown/markdown.js"></script>
+  <script src="../revealjs/plugin/highlight/highlight.js"></script>
+  <script>
+    // More info about initialization & config:
+    // - https://revealjs.com/initialization/
+    // - https://revealjs.com/config/
+    Reveal.initialize({
+      hash: true,
+      slideNumber: 'c/t',
+      autoAnimateDuration: 0.5,
+
+      // Learn about plugins: https://revealjs.com/plugins/
+      plugins: [RevealMarkdown, RevealHighlight, RevealNotes]
+    });
+  </script>
+  <!--
+      MERMAID (from Lecture 3.3, 2026-10-01; added to both templates 2026-10-04). Fetched only
+      when the deck has a <pre class="mermaid"> block, so other decks load nothing extra. See the catalog's
+      "diagram from text" slide. Mermaid draws <pre class="mermaid"> blocks in the browser. It can't lay out a diagram on a
+      hidden slide (zero size), so it runs on the slide that is showing, as each slide appears.
+      Version pinned, per Issue #26.
+    -->
+  <style>
+    /* Keep a tall diagram on the slide: reveal lays slides out at 960x700 and scales them. */
+    .reveal pre.mermaid svg {
+      max-height: 520px;
+    }
+  </style>
+  <script type="module">
+    // Only fetch Mermaid when the deck has a diagram, so other decks load nothing extra.
+    if (document.querySelector('pre.mermaid')) {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs');
+      mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
+      const draw = () => {
+        const nodes = Reveal.getCurrentSlide().querySelectorAll('pre.mermaid:not([data-processed])');
+        if (nodes.length) mermaid.run({ nodes });
+      };
+      if (Reveal.isReady()) draw(); else Reveal.on('ready', draw);
+      Reveal.on('slidechanged', draw);
+    }
+  </script>
+</body>
+
+</html>

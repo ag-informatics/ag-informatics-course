@@ -54,9 +54,9 @@ You can jump between publicly released modules available in Fall 2026 below. If 
 * [Module 3: Concept Modeling](module-3-concept-modeling)
 * [Module 4: Web Applications](module-4-web-applications)
 * [Module 5: User Interfaces](module-5-user-interfaces)
+* [Module 6: Software Engineering](module-6-software-engineering)
 
 --- Coming Soon
-* Module 6: Software Engineering
 * Module 7: Future of Ag Tech
 
 There are four types of graded assessments used across these modules (only labs and lectures are available in this repository):
