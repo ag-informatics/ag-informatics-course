@@ -25,7 +25,6 @@ Implement one feature from your own specification, and check the result against 
 Lecture materials including handouts, demos, and quizzes.
 
 <!-- Links go live as each piece is built. No quiz this module (E7, held). -->
-- [Lecture 6.1](lecture-6.1.html)
 - [Lecture 6.2](lecture-6.2.html) - Graded in-class activity: walkthrough and requirements build-out ([handout](handouts/handout-walkthrough-requirements.html))
 - [Lecture 6.3](lecture-6.3.html)
 

@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <title>ASM 532 Intro to Ag Informatics</title>
+
+  <link rel="stylesheet" href="../revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../revealjs/dist/reveal.css">
+  <link rel="stylesheet" href="../revealjs/dist/theme/white.css">
+
+  <!-- Theme used for syntax highlighted code -->
+  <link rel="stylesheet" href="../revealjs/plugin/highlight/monokai.css">
+
+  <!-- Ankita's theme overrides-->
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <div class="footer">
+        Purdue ASM 532 &middot; ankita@purdue.edu
+      </div>
+
+      <!--
+          Do not EDIT ABOVE ------------------------------------------------------------
+        -->
+
+      <!--
+          TITLE SLIDE
+        -->
+      <section>
+        <img src="img/m6-axilab-logo.png" width="200px" alt="AxiLab and Purdue University logos" />
+        <h1>Verification &amp; Validation</h1>
+
+        <p>
+          Module 6 - Software Engineering<br />
+          Lecture 6.3 <br /><br />
+          ASM 532, Introduction to Ag Informatics<br />
+          Ankita Raturi, ankita@purdue.edu<br />
+        </p>
+      </section>
+
+
+      <section>
+        <h2>Lecture Outline</h2>
+        <p class="text-medium blue">How to check that what you built matches what you specified</p>
+
+        <ol class="fragment text-medium">
+          <li>Verification and validation</li>
+          <li>Code tests: one per requirement
+            <ul class="text-small no-bullets">
+              <li>Software development tools: Django's test framework</li>
+            </ul>
+          </li>
+          <li>Reading code you didn't write</li><br />
+
+          <li>Studio: Lab 6, and your user test</li>
+        </ol>
+        <p class="fragment green">Goal: Verify code against your requirements, and validate your feature with a user.
+        </p>
+      </section>
+
+      <!--
+          VARIABLE CONTENT BEGINS
+        -->
+
+      <!-- ===================== 1. V&V ===================== -->
+
+      <section>
+        <h2>Verification and validation</h2>
+        <div class="r-hstack">
+          <div>
+            <h3>Verification</h3>
+            <p class="text-medium">Did we build it <b>right</b>?</p>
+            <p class="text-small">Does the code meet the requirement?<br />Checked with <b>code tests</b>.</p>
+          </div>
+          <div class="fragment">
+            <h3>Validation</h3>
+            <p class="text-medium">Did we build the <b>right thing</b>?</p>
+            <p class="text-small">Does the feature help the user?<br />Checked with a <b>user test</b>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Software testing: Boehm's V&amp;V</h2>
+        <div class="r-stack r-stretch">
+          <img class="fragment fade-out" data-fragment-index="0" src="img/m6-v-and-v-1.png"
+            alt="Boehm's Figure 3, a taxonomy of a satisfactory software specification: it must be complete (no TBDs, no nonexistent references, no missing spec items, functions or products), consistent (internal, external, traceable), feasible (human, resource and program engineering; technical, cost-schedule, environment and interaction risk), and testable (specific, unambiguous, quantitative)." />
+          <img class="fragment fade-in-then-out" data-fragment-index="0" src="img/m6-v-and-v-2.png"
+            alt="Boehm's Figure 4, verification and validation techniques: simple manual (reading, manual cross-referencing, interviews, checklists, manual models, simple scenarios); simple automated (automated cross-referencing, simple automated models); detailed manual (detailed scenarios, mathematical proofs); detailed automated (detailed automated models, prototypes)." />
+          <img class="fragment fade-in-then-out" data-fragment-index="1" src="img/m6-v-and-v-3.png"
+            alt="Boehm's Figure 5, an example of a path analysis structure: paths run from interface A through steps B, C, D, E and F to interface G, with validation points (dark circles) close to the interfaces feeding data to a test." />
+          <img class="fragment fade-in-then-out" data-fragment-index="2" src="img/m6-v-and-v-4.png"
+            alt="Boehm's Figure 7, the R-NET approach for an engine monitoring system: a message from the multiplexer is validated, then the engine history is stored, the next measurement scheduled, and readings compared to limits, sending warning or alarm messages to the flight engineer, with validation points V1 to V4 along the paths." />
+          <img class="fragment fade-in" data-fragment-index="3" src="img/m6-v-and-v-5.png"
+            alt="Boehm's Figure 9, information flow in the Requirements Engineering and Validation System (REVS): a translator feeds an abstract system semantic model, which feeds a consistency checker (errors), an inquiry capability (listings), an emulation builder and simulation execution (results), and a graphics package." />
+        </div>
+        <p class="cite">Barry Boehm, <a href="https://www.proquest.com/docview/215842250">Verifying and Validating
+            Software Requirements and Design Specifications</a>, IEEE Software, 1984</p>
+      </section>
+
+      <!-- ===================== 2. CODE TESTS ===================== -->
+
+      <section>
+        <h2>Code verification: Unit testing</h2>
+        <p>Does your code do what you expect it to do?</p>
+        <ul class="text-medium">
+          <li>A <b>unit</b> is a small piece of code: a view, a function, a form.</li>
+          <li class="fragment">A <b>unit test</b> is code that verifies that each unit of code does what you said it
+            would.</li>
+          <li class="fragment">Run unit tests every time you change something. </li>
+          <li>Tests pass = 500 OK </li>
+          <li>Test used to pass -> now the test fails = what broke?</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>A first test: <br /><code class="pink">farmnotes/tests.py</code></h2>
+        <pre class="text-small"><code class="language-python" data-trim data-line-numbers="1-11|3-5|7-9|10-11" data-ln-start-from="9"><script type="text/template">
+class FarmnotesTests(TestCase):
+
+    # Runs before every test: one field to work with.
+    def setUp(self):
+        self.field = Field.objects.create(name='North 40', acres=40, field_type='cropland')
+
+    # The home page lists my fields.
+    def test_index_lists_fields(self):
+        response = self.client.get(reverse('index'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'North 40')
+        </script></code></pre>
+        <p class="fragment text-medium red">Each test sets something up, does one thing, and checks the result.</p>
+      </section>
+
+
+      <section>
+        <h2>Test the form: a good observation</h2>
+        <pre class="text-small"><code class="language-python" data-trim data-line-numbers="1-11|3-9|10|11" data-ln-start-from="21"><script type="text/template">
+    # A complete observation is saved, and the user is sent to that field's notes.
+    def test_observe_saves_valid_observation(self):
+        response = self.client.post(reverse('observe', args=[self.field.id]), {
+            'observation_title': 'Aphids on soybeans',
+            'author': 'Ankita',
+            'observation_type': 'pest',
+            'observation_date': '2026-10-29',
+            'observation_content': 'Small colonies on the east edge.',
+        })
+        self.assertRedirects(response, reverse('notes', args=[self.field.id]))
+        self.assertEqual(Observation.objects.count(), 1)
+        </script></code></pre>
+      </section>
+
+      <section>
+        <h2>Test the form: a bad observation</h2>
+        <pre class="text-small"><code class="language-python" data-trim data-line-numbers="1-8|3-5|6-8" data-ln-start-from="33"><script type="text/template">
+    # An incomplete observation is not saved, and the form says what's missing.
+    def test_observe_rejects_missing_title(self):
+        response = self.client.post(reverse('observe', args=[self.field.id]), {
+            'author': 'Ankita',
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'This field is required.')
+        self.assertEqual(Observation.objects.count(), 0)
+        </script></code></pre>
+        <p class="fragment text-medium red">Test what users get wrong, not only what they get right.</p>
+      </section>
+
+      <!-- Claude-drafted: the Lab 6 example's R1, as a test named after its requirement. Verified: passes against the
+           follow-up feature in a scratch copy of the Lab 5 skeleton (2026-11-09). Row highlights: 3-11 = setUp,
+           13-17 = the test, 15-17 = its checks. -->
+      <section>
+        <h2>One test per requirement</h2>
+        <p class="text-small"><b>R1:</b> When the operator marks an operation for follow-up, the system shall show a
+          "Follow up" label on that operation in the operations list.</p>
+        <pre class="text-small"><code class="language-python" data-trim data-line-numbers="1-17|3-9|11-12|13-17"><script type="text/template">
+class FollowUpTests(TestCase):
+
+    # Runs before every test: one field, with one flagged and one unflagged operation.
+    def setUp(self):
+        operator = Operator.objects.create(firstname='Sam')
+        self.field = Field.objects.create(name='North 40')
+        Operation.objects.create(operation_type='plant', date='2026-05-01', operator=operator,
+                                 location=self.field, needs_follow_up=True)
+        Operation.objects.create(operation_type='harvest', date='2026-10-01', operator=operator,
+                                 location=self.field)
+
+    # R1: when an operation is flagged, the operations list shows "Follow up" on it.
+    def test_R1_flagged_operation_shows_label(self):
+        response = self.client.get(reverse('field', args=[self.field.id]))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Follow up', count=1)
+        </script></code></pre>
+        <p class="fragment text-medium red">The name says which requirement it checks. <code>count=1</code>: only the
+          flagged one.</p>
+      </section>
+
+      <!-- Real output, 2026-11-09: the same test after removing the label from the template (scratch copy). The HTML
+           dump after "in the following response" is cut, and the file path made relative, to fit the slide. -->
+      <section>
+        <h2>Run them: <br /><code class="pink">python manage.py test</code></h2>
+        <pre class="text-small"><code class="language-plaintext" data-trim><script type="text/template">
+FAIL: test_R1_flagged_operation_shows_label
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "acrelog/tests.py", line 22, in test_R1_flagged_operation_shows_label
+    self.assertContains(response, 'Follow up', count=1)
+AssertionError: 0 != 1 : Found 0 instances of 'Follow up' (expected 1)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (failures=1)
+        </script></code></pre>
+        <p class="fragment text-medium red">The test names the requirement that broke: R1.</p>
+      </section>
+
+      <!-- Claude-drafted, from the Lab 6 README and speclite §8. -->
+      <section>
+        <h2>A failed check: spec gap or build gap?</h2>
+        <div class="r-hstack">
+          <div>
+            <h3>Spec gap</h3>
+            <p class="text-medium">The requirement was unclear, missing, or wrong.</p>
+            <p class="text-small">The code did what it said, not what you meant.<br /><b>Fix:</b> rewrite the
+              requirement, then rebuild.</p>
+          </div>
+          <div class="fragment">
+            <h3>Build gap</h3>
+            <p class="text-medium">The requirement was clear, and the code doesn't meet it.</p>
+            <p class="text-small"><b>Fix:</b> ask for the task again, or debug it.</p>
+          </div>
+        </div>
+        <p class="fragment text-medium blue">Both are useful to find. Log them in your spec's section 8.</p>
+      </section>
+
+      <!-- ===================== 3. READING CODE ===================== -->
+
+      <section>
+        <h2>Reading code you didn't write</h2>
+        <p class="text-small">Your goal when reading code is to build a mental model of how it works. Questions that I
+          ask myself to begin:</p>
+        <ol class="text-small" start="0">
+          <li>What is the stated purpose of this code?</li>
+          <li>What libraries are being used?</li>
+          <li>What are the "global" things (functions, variables, constants etc)?</li>
+          <li>Where does the code "start"?</li>
+          <li>What does this expression do?</li>
+          <li>What does this variable hold?</li>
+          <li>How does this code, if at all, connect with the outside world (e.g., API)?</li>
+          <li>What does this code output?</li>
+          <li>Where does it all "end"?</li>
+        </ol>
+        <p class="fragment text-medium red">Your AI assistant wrote it. You're responsible for it.</p>
+        <p class="cite"><a
+            href="https://github.com/ag-informatics/ag-informatics-seminar/tree/main/6-coding-methods">Coding
+            Methods 101</a>, ASM 591 seminar</p>
+      </section>
+
+      <!-- ===================== 4. STUDIO ===================== -->
+
+      <section>
+        <h2>Validation: your partner tries your feature</h2>
+        <ul class="text-medium">
+          <li>Same partner as Thursday's walkthrough</li>
+          <li class="fragment">Same use case, plus your new feature</li>
+          <li class="fragment">Owner: don't help. Write down what happens.</li>
+          <li class="fragment">Did it fix what they ran into?</li>
+        </ul>
+        <p class="fragment text-medium blue">Take a screenshot of your feature in use: <code>feature.png</code> (STEP
+          7).</p>
+      </section>
+
+      <section>
+        <h2>The V&amp;V log</h2>
+        <table class="text-small">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>How it was checked</th>
+              <th>Result</th>
+              <th>If not a pass: spec gap or build gap?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>R1</td>
+              <td><code>test_R1_flagged_operation_shows_label</code></td>
+              <td>pass</td>
+              <td></td>
+            </tr>
+            <tr class="fragment">
+              <td>R2</td>
+              <td><code>test_R2_follow_up_page_lists_only_flagged</code></td>
+              <td>partial</td>
+              <td>Spec gap: R2 didn't say what order the list is in</td>
+            </tr>
+            <tr class="fragment">
+              <td>R3</td>
+              <td>User test: my partner found the flagged operations with colors turned off</td>
+              <td>pass</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="fragment text-medium">Then: every file the feature touched, and the two reflection questions.</p>
+      </section>
+
+      <!-- Claude-drafted: where students should be by the end of studio. [ANKITA]: adjust to the due date. -->
+      <section>
+        <h2>Studio: where you should be</h2>
+        <ul class="text-medium">
+          <li>Section 6: requirements, the full set</li>
+          <li>Section 7: tasks, most built and committed</li>
+          <li class="fragment">Today: your user test (STEP 7)</li>
+          <li class="fragment">Next: one test per Must (STEP 6), then the V&amp;V log (STEP 8)</li>
+        </ul>
+        <p class="fragment text-medium red">Stuck on a task? Check your requirement first: spec gap or build gap?</p>
+      </section>
+
+      <!-- Closing Learn More slide. Links checked 2026-11-09. -->
+      <section>
+        <h2>Learn More</h2>
+        <ul class="text-medium">
+          <li><a href="https://docs.djangoproject.com/en/5.2/topics/testing/overview/">Writing and running tests</a>,
+            Django 5.2 docs</li>
+          <li><a href="https://docs.djangoproject.com/en/5.2/intro/tutorial05/">Writing your first Django app, part 5:
+              testing</a></li>
+          <li><a href="https://github.com/ag-informatics/ag-informatics-seminar/tree/main/6-coding-methods">Coding
+              Methods 101</a>: reading code, pseudocode, diagrams</li>
+          <li><a href="https://www.nngroup.com/articles/cognitive-walkthroughs/">Evaluate Interface Learnability with
+              Cognitive Walkthroughs</a>, Nielsen Norman Group</li>
+        </ul>
+      </section>
+
+      <!--
+          VARIABLE CONTENT ENDS
+        -->
+
+      <!--
+          Do not EDIT BELOW ------------------------------------------------------------
+        -->
+
+      <!--
+          CLOSING SLIDE — license
+        -->
+      <section>
+        <h2>License</h2>
+        <ul class="no-bullets text-small">
+          <li>
+            <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+              <img class="no-border" alt="Creative Commons License"
+                src="https://licensebuttons.net/l/by-nc-sa/4.0/80x15.png" />
+            </a><br />
+            <span property="dct:title">Introduction to Agricultural Informatics Course</span> by
+            <a href="https://github.com/ag-informatics/ag-informatics-course" property="cc:attributionName"
+              rel="cc:attributionURL">Ankita Raturi, Purdue University</a>
+            is licensed under a
+            <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons
+              Attribution-NonCommercial-ShareAlike 4.0 International License.</a><br /><br />
+          </li>
+          <li class="align-left">You are free to:
+            <ul class="text-small">
+              <li>Share — copy and redistribute the material in any medium or format</li>
+              <li>Adapt — remix, transform, and build upon the material</li>
+            </ul>
+          </li>
+          <li class="align-left">Under the following terms:
+            <ul class="text-small">
+              <li>Attribution — You must give appropriate credit, provide a link to the license, and indicate if changes
+                were made. You may do so in any reasonable manner, but not in any way that suggests the licensor
+                endorses you or your use.</li>
+              <li>NonCommercial — You may not use the material for commercial purposes.</li>
+              <li>ShareAlike — If you remix, transform, or build upon the material, you must distribute your
+                contributions under the same license as the original.</li>
+              <li>No additional restrictions — You may not apply legal terms or technological measures that legally
+                restrict others from doing anything the license permits.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="../revealjs/dist/reveal.js"></script>
+  <script src="../revealjs/plugin/notes/notes.js"></script>
+  <script src="../revealjs/plugin/markdown/markdown.js"></script>
+  <script src="../revealjs/plugin/highlight/highlight.js"></script>
+  <script>
+    // More info about initialization & config:
+    // - https://revealjs.com/initialization/
+    // - https://revealjs.com/config/
+    Reveal.initialize({
+      hash: true,
+      slideNumber: 'c/t',
+      autoAnimateDuration: 0.5,
+
+      // Learn about plugins: https://revealjs.com/plugins/
+      plugins: [RevealMarkdown, RevealHighlight, RevealNotes]
+    });
+  </script>
+  <!--
+      MERMAID (from Lecture 3.3, 2026-10-01; added to both templates 2026-10-04). Fetched only
+      when the deck has a <pre class="mermaid"> block, so other decks load nothing extra. See the catalog's
+      "diagram from text" slide. Mermaid draws <pre class="mermaid"> blocks in the browser. It can't lay out a diagram on a
+      hidden slide (zero size), so it runs on the slide that is showing, as each slide appears.
+      Version pinned, per Issue #26.
+    -->
+  <style>
+    /* Keep a tall diagram on the slide: reveal lays slides out at 960x700 and scales them. */
+    .reveal pre.mermaid svg {
+      max-height: 520px;
+    }
+  </style>
+  <script type="module">
+    // Only fetch Mermaid when the deck has a diagram, so other decks load nothing extra.
+    if (document.querySelector('pre.mermaid')) {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs');
+      mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
+      const draw = () => {
+        const nodes = Reveal.getCurrentSlide().querySelectorAll('pre.mermaid:not([data-processed])');
+        if (nodes.length) mermaid.run({ nodes });
+      };
+      if (Reveal.isReady()) draw(); else Reveal.on('ready', draw);
+      Reveal.on('slidechanged', draw);
+    }
+  </script>
+</body>
+
+</html>

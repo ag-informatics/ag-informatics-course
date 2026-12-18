@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <title>ASM 532 Intro to Ag Informatics</title>
+
+  <link rel="stylesheet" href="../revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../revealjs/dist/reveal.css">
+  <link rel="stylesheet" href="../revealjs/dist/theme/white.css">
+
+  <!-- Theme used for syntax highlighted code -->
+  <link rel="stylesheet" href="../revealjs/plugin/highlight/monokai.css">
+
+  <!-- Ankita's theme overrides-->
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <div class="footer">
+        Purdue ASM 532 &middot; ankita@purdue.edu
+      </div>
+
+      <!--
+          Do not EDIT ABOVE ------------------------------------------------------------
+        -->
+
+      <section>
+        <img src="img/m7-axilab-logo.png" width="200px" alt="AxiLab and Purdue University logos" />
+        <h1>Future of Ag Tech</h1>
+
+        <p>
+          Module 7 - Future of Ag Tech<br />
+          Lecture 7.1 <br /><br />
+          ASM 532, Introduction to Ag Informatics<br />
+          Ankita Raturi, ankita@purdue.edu<br />
+        </p>
+      </section>
+
+      <section>
+        <h2>Lecture Outline</h2>
+        <p class="text-medium blue">Musing on what's to come</p>
+
+        <ol class="fragment text-medium">
+          <li>Mapping your path in Agricultural Informatics</li>
+          <li>Speculative Design</li>
+          <li>Envisioning CyberAgrarian Futures</li><br />
+        </ol>
+        <p class="fragment green">Goal: What comes next?</p>
+      </section>
+
+      <!--
+          VARIABLE CONTENT BEGINS
+        -->
+
+      <!-- ===================== 1. MAPPING YOUR PATH (A-L7.3) — moved first 2026-11-30, her call ===================== -->
+
+      <!-- A-L7.3, verbatim, ported from .container/.col to the catalog's r-hstack. Fixes a 2024 bug: the second
+           column had class written twice (class="fragment" class="col"), so it never got the col class. -->
+      <section>
+        <h2>Agricultural <span class="red">Informatics</span></h2>
+        <img src="img/m7-icon-plant-data.png" width="10%"
+          alt="Line icon: a location pin over a seedling on two stacked map layers, with lines of text on either side." />
+        <div class="r-hstack">
+          <div>
+            <ul class="no-bullets">
+              <li>Design, build, and use</li>
+              <li><i>digital technology</i></li>
+              <li>to enable</li>
+              <li><i>people</i> to...</li>
+            </ul>
+          </div>
+          <div class="fragment">
+            <ul class="no-bullets">
+              <li>grow and distribute food,</li>
+              <li>manage natural systems,</li>
+              <li>coordinate and organize work, &amp;</li>
+              <li>strategize for food system resilience.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- A-L7.3, verbatim. The three auto-animate slides are kept as she had them: the list, the red
+           highlights (this course's three), then the same list as "Mapping your Pathway". -->
+      <section data-auto-animate>
+        <h2>Informatics Disciplines</h2>
+        <ul class="no-bullets">
+          <li>Human-Computer Interaction &amp; Design</li>
+          <li>Embedded Systems and IoT</li>
+          <li>Computer Vision and Sensing</li>
+          <li>Remote Sensing and GIS</li>
+          <li>Data Science and Data Modeling</li>
+          <li>Machine Learning and AI</li>
+          <li>Web Development and Software Engineering</li>
+          <li>Ethics, Information Theory, Law</li>
+        </ul>
+      </section>
+
+      <section data-auto-animate>
+        <h2>Informatics Disciplines</h2>
+        <ul class="no-bullets">
+          <li class="red">Human-Computer Interaction &amp; Design</li>
+          <li>Embedded Systems and IoT</li>
+          <li>Computer Vision and Sensing</li>
+          <li>Remote Sensing and GIS</li>
+          <li class="red">Data Science and Data Modeling</li>
+          <li>Machine Learning and AI</li>
+          <li class="red">Web Development and Software Engineering</li>
+          <li>Ethics, Information Theory, Law</li>
+        </ul>
+      </section>
+
+      <section data-auto-animate>
+        <h2>Mapping your Pathway</h2>
+        <ul class="no-bullets">
+          <li>Human-Computer Interaction &amp; Design</li>
+          <li>Embedded Systems and IoT</li>
+          <li>Computer Vision and Sensing</li>
+          <li>Remote Sensing and GIS</li>
+          <li>Data Science and Data Modeling</li>
+          <li>Machine Learning and AI</li>
+          <li>Web Development and Software Engineering</li>
+          <li>Ethics, Information Theory, Law</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Some course listings</h2>
+        <ul class="no-bullets">
+          <li><a href="https://polytechnic.purdue.edu/academics/ux-design">UX Design Courses in Polytechnic</a></li>
+          <li><a
+              href="https://ag.purdue.edu/department/ag-online/spatial-data-science-graduate-certificate.html">Spatial
+              Data
+              Science Certificate</a></li>
+          <li><a href="https://www.science.purdue.edu/data-science/academics/undergrad-certificate.html">Applications in
+              Data
+              Science Certificate (&gt;just data science courses)</a></li>
+          <li><a href="https://ag.purdue.edu/idaas/education/undergraduate.html">Digital Ag Course listing (though
+              titled data science courses)</a></li>
+          <li><a href="https://ag.purdue.edu/idaas/data-driven-agriculture-minor.html">Data-Driven Ag
+              Minor</a></li><br />
+          <li>.. and some tech-focused courses I've heard about:
+            <ul class="text-small">
+              <li>ABE 651 Environmental Informatics -- python, unix!</li>
+              <li>AGEC 640 Agricultural Policy -- system modeling</li>
+              <li>ASM 540 GIS Applications -- ArcGIS, spatial</li>
+              <li>ABE 531 Instrumentation and Data Acquisition -- maybe Spring?</li>
+              <li>FNR 498 Ecological Sensors and Data -- sensors!</li>
+              <li>AGRY 598 Plants Data and Computational Thinking -- simpler python</li>
+              <li>ASM 422 Advances in Crop Production -- QGIS / Precision Ag</li>
+              <li>AGRY 333 Data Science for Agriculture -- survey of topics</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+
+      <section>
+        <h2>Programming Skillz Roadmaps</h2>
+        <div class="r-stack r-stretch">
+          <a class="fragment fade-out" data-fragment-index="0" href="https://roadmap.sh/frontend"><img
+              src="img/m7-roadmap-frontend.png" height="460"
+              alt="Top of the roadmap.sh Front-end roadmap: from Internet (how the internet works, HTTP, domain names, hosting, DNS, browsers) to HTML (basics, semantic HTML, forms, accessibility, SEO), CSS (basics, layouts, responsive design), JavaScript, and version control with GitHub, GitLab or Bitbucket." /></a>
+          <a class="fragment fade-in-then-out" data-fragment-index="0" href="https://roadmap.sh/django"><img
+              src="img/m7-roadmap-django.png" height="460"
+              alt="Top of the roadmap.sh Django roadmap: after the Python roadmap, an introduction (how the web works, why use web frameworks, the MVC model), then virtual environments, installing Django, a first project with projects and apps, project structure (manage.py, settings.py), and routing fundamentals such as URL patterns and path converters." /></a>
+          <a class="fragment fade-in-then-out" data-fragment-index="1"
+            href="https://roadmap.sh/python-data-analysis"><img src="img/m7-roadmap-python-data-analysis.png"
+              height="460"
+              alt="Top of the roadmap.sh Python for Data Analysis roadmap: an introduction covering data types (integers, floats, strings, booleans, null), data structures (lists, tuples, dictionaries, sets), type casting, strings and list comprehensions, and operators (arithmetic, comparison, logical), printing variables, conditionals and loops." /></a>
+          <a class="fragment fade-in" data-fragment-index="2" href="https://roadmap.sh/ux-design"><img
+              src="img/m7-roadmap-ux-design.png" height="460"
+              alt="Top of the roadmap.sh UX Design roadmap: human decision making, with frameworks such as BJ Fogg's Behavior Model and Dual Process Theory and buzzwords such as nudge theory and behavioral economics, then behavior change strategies, from defaulting and making actions incidental to making or changing habits." /></a>
+        </div>
+        <p class="cite"><a href="https://roadmap.sh/">https://roadmap.sh/</a></p>
+      </section>
+
+      <section>
+        <h2>Learning via the Interwebs</h2>
+        <div class="r-stack r-stretch">
+          <a class="fragment fade-out" data-fragment-index="0" href="https://www.freecodecamp.org/"><img
+              src="img/m7-freecodecamp.png" height="460"
+              alt="freeCodeCamp's list of certifications: responsive web design, JavaScript algorithms and data structures, front end libraries, data visualization, back end and APIs, quality assurance, scientific computing with Python, data analysis with Python, information security, and machine learning with Python." /></a>
+          <a class="fragment fade-in-then-out" data-fragment-index="0" href="https://www.kaggle.com/learn"><img
+              src="img/m7-kaggle.png" height="460"
+              alt="Kaggle Learn's course list, including data visualization, feature engineering, intro and advanced SQL, intro to deep learning, computer vision, time series, and data cleaning." /></a>
+          <a class="fragment fade-in" data-fragment-index="1"
+            href="https://www.coursera.org/specializations/michiganux"><img src="img/m7-michigan-ux.png" height="460"
+              alt="University of Michigan's User Experience Research and Design specialization on Coursera, listing its courses: introduction to UX principles and processes, understanding user needs, evaluating designs with users, and UX design from concept to prototype." /></a>
+        </div>
+        <p class="cite">freeCodeCamp; Kaggle Learn; University of Michigan, User Experience Research and Design
+          specialization (Coursera)</p>
+      </section>
+
+      <!-- ===================== 2. SPECULATIVE DESIGN (A-L7.2) ===================== -->
+      <section>
+        <h2>Dear Alice: Decommodified Edition</h2>
+        <iframe width="760" height="515" src="https://www.youtube-nocookie.com/embed/UqJJktxCY9U"
+          title="'Dear Alice' Decommodified Edition: solarpunk anime ambience with no ads" frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <p class="cite"><a href="https://www.youtube.com/watch?v=UqJJktxCY9U">'Dear Alice' Decommodified Edition</a>,
+          YouTube,
+          Waffle To The Left</p>
+      </section>
+
+      <!-- A-L7.2, verbatim. -->
+      <section>
+        <h2>Speculative Design</h2>
+        <ul>
+          <li class="fragment">A <span class="red">design method</span> for imagining alternative futures.</li>
+          <li class="fragment">Remove commercial constraints and focus on the ideas.</li>
+          <li class="fragment">Use models and prototypes to ask questions about what is "normal" and "expected".</li>
+          <li class="fragment">Use fiction to present alternative products, systems, or ways of being.</li>
+          <li class="fragment">Family of methods:
+            <ul class="no-bullets fragment text-small">
+              <li>Critical Design: invite debate on what is "good".</li>
+              <li>Design Fiction: explore the hypothetical.</li>
+              <li>Design Probes: investigate specific opportunities.</li>
+            </ul>
+          </li>
+        </ul>
+        <p class="fragment red">what this is not: aliens for the sake of aliens.</p>
+      </section>
+
+      <section>
+        <h2>Speculative Design Strategies</h2>
+        <ol>
+          <li class="fragment"><span class="red">Familiarity:</span> Evoke a sense of what is known and manage
+            expectations.</li>
+          <li class="fragment"><span class="red">Provocation:</span> Demand critical thinking.</li>
+          <li class="fragment"><span class="red">Verisimilitude:</span> Appear true/real while avoiding the uncanny
+            valley.</li>
+          <li class="fragment"><span class="red">Adaptation:</span> Working within a defined-ish existential logic.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Charting a design roadmap</h2>
+        <img src="img/m7-specdesign-futurecone.png" width="50%"
+          alt="The futures cone: from a small circle labelled today, dotted lines widen along a time arrow into nested circles labelled possible (outermost), plausible, and probable, with a preferable region inside. Black dots mark scenarios; grey dots mark wild card scenarios, some near the edge of the possible." />
+        <ul class="no-bullets text-small">
+          <li><span class="red">Probable:</span> traditional design space.</li>
+          <li><span class="red">Plausible:</span> alternative futures, linked with the today's world.</li>
+          <li><span class="red">Possible:</span> includes all extreme scientifically possible scenarios.</li>
+          <li><span class="red">Preferable:</span> using speculative design to debate and discuss what is the preferable
+            future.</li>
+          <li>Beyond cone: fantasy. Wild card scenarios: low-probability and high-impact – to think about and discuss a
+            much wider set of possibilities.</li>
+        </ul>
+        <p class="cite"><a
+            href="https://speculative.hr/en/introduction-to-speculative-design-practice">https://speculative.hr/en/introduction-to-speculative-design-practice</a>
+        </p>
+      </section>
+
+
+      <section>
+        <h2>Retrofutures: 1921</h2>
+        <img class="r-stretch" src="img/m7-retro-1921.webp"
+          alt="Cover of La Science et la Vie, No. 57, July 1921: a hovering machine with a spinning rotor and hanging instruments floats above farmland, tethered by cables to the ground, with people and early motor cars beside a farmhouse below." />
+        <p class="cite">La Science et la Vie. 1921. <a
+            href="https://cnum.cnam.fr/pgi/fpage.php?SCVIE.057/0001/100/196/20/178">https://cnum.cnam.fr/pgi/fpage.php?SCVIE.057/0001/100/196/20/178</a>
+        </p>
+      </section>
+
+      <!-- CLAUDE'S CONTRIBUTION 1 of 2 (reading a past future), attributed to Claude. Rationale and sources:
+           documentation/ankita-review-needed/module-7-lecture-7.1-notes.md, section C. -->
+      <section>
+        <h2>Reading a past future</h2>
+        <ul class="no-bullets">
+          <li>Four questions for any retrofuture:</li>
+          <li class="fragment"><span class="green">What came true?</span> Often the <i>function</i> arrives...</li>
+          <li class="fragment"><span class="blue">...in what form?</span> ...but rarely the <i>form</i> they drew.</li>
+          <li class="fragment"><span class="pink">Who drew it, and who paid for it?</span></li>
+          <li class="fragment"><span class="purple">Who is missing from the picture?</span></li>
+        </ul>
+        <p class="fragment red">Every speculation is somebody's preferable future.</p>
+        <p class="cite">Framing contributed by Claude (Anthropic), 2026, drawing on Dunne &amp; Raby, <i>Speculative
+            Everything</i> (2013); Voros's futures cone (2003); Costanza-Chock, <i>Design Justice</i> (2020)</p>
+      </section>
+
+
+
+      <section>
+        <h2>Retrofutures: 1957</h2>
+        <div class="r-stack r-stretch">
+          <img class="fragment fade-out" data-fragment-index="0" src="img/m7-retro-fotf-1.jpg"
+            alt="Illustration of a three-tiered floating farm platform at sea, with orchards, crop rows, buildings and a rocket pad on its decks, while three men ride past in a domed flying saucer." />
+          <img class="fragment fade-in-then-out" data-fragment-index="0" src="img/m7-retro-fotf-2.jpg"
+            alt="Illustration of a cotton field picked by robots carrying hoppers, with a hovering rotor craft overhead, as a farmer in a hat watches from the fence beside a smiling cartoon fertilizer canister." />
+          <img class="fragment fade-in-then-out" data-fragment-index="1" src="img/m7-retro-fotf-4.jpg"
+            alt="Illustration of an underwater farm: rows of seaweed crops tended by hoses from a ship above, a diver and a cartoon fertilizer canister swimming alongside, and a man at a control panel inside a glass tube." />
+          <img class="fragment fade-in" data-fragment-index="2" src="img/m7-retro-fotf-3.jpg"
+            alt="Illustration of a farmer in an armchair at a long control console, watching screens labelled by field section while a tanker sprays the field outside the window, a cartoon fertilizer canister at his side." />
+        </div>
+        <p class="cite">Farm of the Future, Shell Calendar. 1957</p>
+      </section>
+
+      <!-- Claude's contribution 1, slide 2. Worked example on the 1957 stack's last image (her order: the full run
+           first, then the reading). Image also used in the 1957 stack: check CREDITS.md after build_credits.py
+           runs (Issue #65). -->
+      <section>
+        <h2>Reading 1957's farm of the future</h2>
+        <div class="r-hstack contain">
+          <div style="flex: 1 1 45%;">
+            <img src="img/m7-retro-fotf-3.jpg" width="95%"
+              alt="The 1957 Shell control-room illustration again: a farmer in an armchair at a control console, watching a row of monitors labelled by field section, with a cartoon NH3 fertilizer canister beside him." />
+          </div>
+          <div class="align-left" style="flex: 1 1 55%;">
+            <ul class="text-small">
+              <li class="fragment"><span class="green">Came true:</span> watching every field from one seat. Yield maps,
+                remote sensing, farm management dashboards.</li>
+              <li class="fragment"><span class="blue">Different form:</span> not a wall of monitors in a control room,
+                but a phone, a tablet, a tractor cab, and data in the cloud.</li>
+              <li class="fragment"><span class="pink">Who paid:</span> Shell. The mascot is a canister of
+                NH<sub>3</sub>, ammonia fertilizer. This future runs on the sponsor's product.</li>
+              <li class="fragment"><span class="purple">Who's missing:</span> farmworkers. The farm is one man and his
+                machines. Remember who picked the cotton.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="cite">Farm of the Future, Shell Calendar. 1957. Reading contributed by Claude (Anthropic), 2026</p>
+      </section>
+
+      <section>
+        <h2>Retrofutures: 1970s</h2>
+        <div class="r-stack r-stretch">
+          <img class="fragment fade-out" data-fragment-index="0" src="img/m7-retro-nasa-1.jpg"
+            alt="Painting of the interior of a torus space colony: the habitat curves up overhead, with a river, lake, trees, houses and walkways spread along the ring." />
+          <img class="fragment fade-in-then-out" data-fragment-index="0" src="img/m7-retro-nasa-2.jpg"
+            alt="Cutaway painting of a space station ring, showing stacked agricultural decks: crop fields on top and livestock levels below." />
+          <img class="fragment fade-in-then-out" data-fragment-index="1" src="img/m7-retro-nasa-3.jpg"
+            alt="Painting of a space colony seen from outside: two ring-shaped habitats with central hubs floating against a starfield." />
+          <img class="fragment fade-in" data-fragment-index="2" src="img/m7-retro-nasa-4.jpg"
+            alt="Painting of the interior of a cylindrical space colony: green farmland, lakes and rivers curve up the walls toward a bright central light, with a planet and moon visible beyond." />
+        </div>
+        <p class="cite">Space Colony Art from the 1970s. NASA Ames Research Center. <a
+            href="https://settlement.nss.org/70sArtHiRes/70sArt/Torus_Interior_AC75-2621_5718.jpg">https://settlement.nss.org/70sArtHiRes/70sArt/Torus_Interior_AC75-2621_5718.jpg</a>
+        </p>
+      </section>
+
+      <section>
+        <h2>Retrofutures: 1984</h2>
+        <div class="r-stack r-stretch">
+          <img class="fragment fade-out" data-fragment-index="0" src="img/m7-retro-epcot-1.jpg"
+            alt="Book illustration of a future farmstead: a futuristic pickup truck and motorcycle in the yard, a giant yellow harvester in the field, and a man reclining at a computer station with screens and a satellite dish." />
+          <img class="fragment fade-in" data-fragment-index="0" src="img/m7-retro-epcot-2.jpg"
+            alt="Book illustration of farming inside a space colony: a curving habitat lined with crop fields, a winding river, fish ponds and greenhouse domes, with Earth visible through the windows." />
+        </div>
+        <p class="cite">The Future World of Agriculture - Walt Disney World EPCOT Center book - 1984</p>
+      </section>
+
+      <section>
+        <h2>Speculative fiction: food futures</h2>
+        <div class="r-hstack" style="align-items: flex-start;">
+          <div>
+            <img src="img/m7-scifi-soylent-green.jpg" height="290"
+              alt="Soylent Green theatrical poster: 'It's the year 2022... People are still the same. They'll do anything to get what they need. And they need Soylent Green.' A crowd is scooped up by a riot-control vehicle while Charlton Heston fights in the foreground." />
+            <p class="text-small"><b class="red">Synthetic food rations</b><br /><i>Soylent Green</i><br />film,
+              1973<br />set in 2022</p>
+          </div>
+          <div class="fragment">
+            <img src="img/m7-scifi-parable-of-the-sower.jpg" height="290"
+              alt="Parable of the Sower first-edition cover: a blurred close-up of a young Black woman's face, half covered by a white oval holding the title, with a small moon above the author's name, Octavia E. Butler." />
+            <p class="text-small"><b class="red">Seeds as survival</b><br /><i>Parable of the Sower</i><br />Octavia E.
+              Butler, 1993<br />set in 2024</p>
+          </div>
+          <div class="fragment">
+            <img src="img/m7-scifi-oryx-and-crake.jpg" height="290"
+              alt="Oryx and Crake cover: cracked, parched earth with a few dry weeds, and the shadow of a figure falling across it, under the title and the author's name, Margaret Atwood." />
+            <p class="text-small"><b class="red">Corporate bioengineered food</b><br /><i>Oryx and
+                Crake</i><br />Margaret Atwood, 2003</p>
+          </div>
+          <div class="fragment">
+            <img src="img/m7-scifi-windup-girl.jpg" height="290"
+              alt="The Windup Girl cover: a hazy, overgrown future city of towers and airships, with an enormous elephant-like beast carrying loads through a crowded street below, and the author's name, Paolo Bacigalupi." />
+            <p class="text-small"><b class="red">Corporate seed monopolies</b><br /><i>The Windup Girl</i><br />Paolo
+              Bacigalupi, 2009</p>
+          </div>
+        </div>
+        <p class="cite">Poster and covers via Wikipedia. <i>The Windup Girl</i> cover art:
+          Raphael Lacoste</p>
+      </section>
+
+
+      <section>
+        <h2>Possible Speculations</h2>
+        <img class="r-stretch" src="img/m7-future-flatland-ii.jpg"
+          alt="Aerial photo of farmland digitally bent upward: a dirt road runs from the foreground up a curving wall of field, past hay bales, to a farmhouse at the top." />
+        <p class="cite">Aydın Büyüktaş, <a href="https://aydinbuyuktas.com/flatland-ii"><i>Flatland II</i></a>, like in
+          the film Interstellar.</p>
+      </section>
+
+      <section>
+        <h2>Possible Speculations</h2>
+        <div class="r-stack r-stretch">
+          <img class="fragment fade-out" data-fragment-index="0" src="img/m7-future-midjourney.webp"
+            alt="AI-generated image: houses overgrown with plants float on tree-like towers above a misty forest, with large moons in a green sky." />
+          <img class="fragment fade-in" data-fragment-index="0" src="img/m7-future-hannah-midjourney.png"
+            alt="Four AI-generated images of future farms: cows grazing near factory buildings, hovering vehicles over crop rows, a cow statue over solar panels, and a flying saucer above a greenhouse and tractor." />
+        </div>
+        <p class="cite">Midjourney</p>
+      </section>
+
+      <!-- A-L7.2, ported to the catalog's click-through image stack. Cite verbatim. -->
+      <section>
+        <h2>Probable Speculations</h2>
+        <div class="r-stack r-stretch">
+          <img class="fragment fade-out" data-fragment-index="0" src="img/m7-current-spec-1.jpg"
+            alt="Infographic, Future Farms: small and smart. Survey drones map fields; a fleet of agribots tends crops; texting cows send sensor alerts to the farmer; smart tractors use GPS-controlled steering; farm data is stored in the cloud." />
+          <img class="fragment fade-in-then-out" data-fragment-index="0" src="img/m7-current-spec-2.jpg"
+            alt="Sketch infographic linking a connected tractor and sensor at the centre to Sustainable Development Goals: increase yield, targeted irrigation, giving the power of information, monitor waste production, improved integration, improving supply chains, improving fish farming, improved land management, and allow sharing of information." />
+          <img class="fragment fade-in" data-fragment-index="1" src="img/m7-current-spec-3.png"
+            alt="Infographic timeline from past to future: the plough in the 19th century, GMOs in the 1980s, machinery and GPS tracking to 2008; in the present a confused farmer overwhelmed by data; in the future, data insight from connected weather stations, plant sensors and drones feeds a farm, labelled new growth potential for farmers." />
+        </div>
+        <p class="cite">Robo Hub</p>
+      </section>
+
+      <section>
+        <h2 class="sr-only">Preferable Speculations</h2>
+        <img class="r-stretch" src="img/m7-pref-1.jpg"
+          alt="Poster: pink, glitch-textured ellipses float on a dark background, connected by thin lines, with the text 'The world we want is a world in which many worlds fit. Zapatista slogan.'" />
+        <p class="cite">Autonomous Design Group, poster quoting a Zapatista slogan</p>
+      </section>
+
+      <!-- CLAUDE'S CONTRIBUTION 2 of 2 (design fiction + self-reading), attributed to Claude. Rationale and sources:
+           documentation/ankita-review-needed/module-7-lecture-7.1-notes.md, section D. Fictional except OSSI. -->
+      <!-- Styling: a printed notice pinned to the library corkboard. Scoped CSS, per the catalog's "scope the demo
+           CSS" rule. Text stays real text; the tape is decorative (pseudo-elements, invisible to screen readers).
+           Contrast: ink #1f1f1f and stamp #9e1b1b on paper #fbf6e6 both exceed 7:1. Tags follow Keep a Changelog's
+           headings (Added / Changed / Removed / Fixed), so the colour is never the only signal. -->
+      <style>
+        .fiction-notice {
+          position: relative;
+          width: 88%;
+          margin: 10px auto 0;
+          padding: 22px 30px 18px;
+          background: #fbf6e6;
+          color: #1f1f1f;
+          font-family: "Courier New", Courier, monospace;
+          text-align: left;
+          transform: rotate(-1deg);
+          box-shadow: 3px 5px 14px rgba(0, 0, 0, 0.28);
+        }
+
+        /* two strips of masking tape at the top corners */
+        .fiction-notice::before,
+        .fiction-notice::after {
+          content: "";
+          position: absolute;
+          top: -12px;
+          width: 110px;
+          height: 26px;
+          background: rgba(222, 205, 160, 0.75);
+        }
+
+        .fiction-notice::before {
+          left: 30px;
+          transform: rotate(-5deg);
+        }
+
+        .fiction-notice::after {
+          right: 30px;
+          transform: rotate(4deg);
+        }
+
+        .fiction-notice p,
+        .fiction-notice ul {
+          font-family: inherit;
+          color: inherit;
+        }
+
+        .fiction-notice .fiction-head {
+          border-bottom: 2px dashed #1f1f1f;
+          padding-bottom: 6px;
+          margin-bottom: 8px;
+        }
+
+        .fiction-notice ul {
+          list-style: none;
+          margin-left: 0;
+        }
+
+        /* hanging indent: wrapped lines sit under the text, not under the [TAG] */
+        .fiction-notice li {
+          margin-bottom: 4px;
+          padding-left: 2em;
+          text-indent: -2em;
+        }
+
+        .fiction-tag {
+          font-weight: bold;
+        }
+
+        .fiction-stamp {
+          float: right;
+          margin-top: -6px;
+          padding: 2px 10px;
+          border: 3px double #9e1b1b;
+          color: #9e1b1b;
+          font-weight: bold;
+          letter-spacing: 2px;
+          text-transform: uppercase;
+          transform: rotate(-6deg);
+        }
+      </style>
+      <section>
+        <h2>Release notes from 2041</h2>
+        <div class="fiction-notice">
+          <p class="text-small fiction-head"><b>COMMONS SEED LEDGER &middot; v14.2 &middot; MARCH 2041</b><br />
+            Maintained by the Tri-County Seed Library and its 312 member farms</p>
+          <ul class="text-small">
+            <li class="fragment"><span class="fiction-tag">[ADDED]</span> Spanish and K'iche' voice entry, requested by
+              41 members at the March assembly.</li>
+            <li class="fragment"><span class="fiction-tag">[ADDED]</span> Every variety shows who bred it, and its seed
+              pledge (OSSI).</li>
+            <li class="fragment"><span class="fiction-tag">[CHANGED]</span> The planting assistant now says <i>"I don't
+                know"</i> when a field has fewer than three seasons of local trial data.</li>
+            <li class="fragment"><span class="fiction-tag">[REMOVED]</span> The yield leaderboard. Members voted 188 to
+              64
+              that it encouraged over-application.</li>
+            <li class="fragment"><span class="fiction-tag">[FIXED]</span> The drought model ignored well readings from
+              members without internet. Thanks to the Thursday paper-form volunteers.</li>
+            <li class="fragment"><span class="fiction-tag">[KNOWN ISSUE]</span> The coding agent that built this release
+              proposed restoring the leaderboard twice. Declined at maintainer review.</li>
+          </ul>
+          <p class="text-small fragment">Hosted on the county library's server. No investors. Forks welcome.
+            <span class="fiction-stamp">Approved &middot; March assembly</span>
+          </p>
+        </div>
+        <p class="cite">A design fiction by Claude (Anthropic), 2026. Fictional, except the <a
+            href="https://osseeds.org/">Open Source Seed Initiative</a>. Form after Bleecker, <i>Design Fiction</i>
+          (2009), and Near Future Laboratory, <i>TBD Catalog</i> (2014)</p>
+      </section>
+
+      <section>
+        <h2>Read it like a retrofuture</h2>
+        <ul class="no-bullets">
+          <li class="fragment"><span class="green">What would have to come true?</span> Not the technology. Most of it
+            exists today.</li>
+          <li class="fragment"><span class="blue">What form is it in?</span> A changelog, not a control room. The future
+            arrives as maintenance.</li>
+          <li class="fragment"><span class="pink">Who drew it, and who paid for it?</span> An AI, made by a company,
+            trained on writing by people who were mostly never asked.</li>
+          <li class="fragment"><span class="purple">Who is missing?</span> Anyone who didn't come to the assembly. And
+            every other future: this is one author's.</li>
+        </ul>
+        <p class="fragment red">A pluriverse needs many authors. What would your release notes say?</p>
+        <p class="cite">Claude (Anthropic), 2026, drawing on Escobar, <i>Designs for the Pluriverse</i> (2018)</p>
+      </section>
+
+      <!-- ===================== 3. ENVISIONING CYBERAGRARIAN FUTURES (A-L7.2) ===================== -->
+
+      <section>
+        <h2>Activity: Speculating <br />Cyber-Agrarian Futures</h2>
+        <p>What do you imagine when you think of the future of AG-TECH?</p>
+
+        <ul>
+          <li><span class="green">When is the future?</span> Thinking of time.</li>
+          <li><span class="blue">Who is in the future?</span> Thinking of life.</li>
+          <li><span class="pink">Where is the future?</span> Thinking of places and communities.</li>
+          <li>How do we feel about the future? Thinking of hopes and fears.</li>
+        </ul>
+        <p class="fragment red">Place on the board, near similar sticky-notes.</p>
+      </section>
+
+      <!-- SWAP SLOT, hidden by default (data-visibility="hidden" skips it when presenting).
+           Cards with Humanity is her pre-made speculative design game deck. To swap: add
+           data-visibility="hidden" to the activity slide above, remove it from this one, and fill in the link.
+           Claude-drafted placeholder. [ANKITA]: the deck's link or location. -->
+      <section data-visibility="hidden">
+        <h2>Activity: Cards with Humanity</h2>
+      </section>
+
+      <!-- A-L7.2: the 2024 slide had the image only. Title read off the image. [ANKITA]: 2022 edition; a newer
+           Gartner edition exists if you want a current one. -->
+      <section>
+        <h2>Hype Cycle for Emerging Tech, 2022</h2>
+        <img class="r-stretch" src="img/m7-hype-cycle-2022.png"
+          alt="Gartner's Hype Cycle for Emerging Tech, 2022: expectations plotted over time as a curve rising from the innovation trigger to the peak of inflated expectations, falling into the trough of disillusionment, then climbing the slope of enlightenment to the plateau of productivity. Foundation models, Web3 and NFTs sit near the peak; machine learning code generation, generative design AI and digital humans are still rising." />
+        <p class="cite">Gartner, Hype Cycle for Emerging Tech, as of August 2022</p>
+      </section>
+
+      <!-- A-L7.2, verbatim. -->
+      <section>
+        <h2>Activity: Creating a Hope Cycle</h2>
+        <ol>
+          <li class="fragment">Looking back &amp; forward [5 minutes]
+            <ul class="text-small">
+              <li>Past tech: what worked? what didn't?</li>
+              <li>Current tech: what has been adopted? in R&amp;D?</li>
+              <li>Future tech: what has been promised? imagined?</li>
+            </ul>
+          </li><br />
+          <li class="fragment">
+            Cluster tech on the cycle [5 minutes].
+            <ul class="text-small">
+              <li>What type of footprint did it leave?</li>
+              <li>Adoption? Market penetration? </li>
+              <li>User Satisfaction? Return on investment?</li>
+              <li>Feasibility? Usefulness? Joy? </li>
+            </ul>
+          </li><br />
+          <li class="fragment">
+            Reflect [10 minutes]
+          </li>
+        </ol>
+      </section>
+
+      <!-- A-L7.2, verbatim except one typo ("agumented"). -->
+      <section>
+        <h2>Current and emerging tech?</h2>
+        <ul>
+          <li>Indoor Agriculture: sense of control</li>
+          <li>AI for Agriculture: sense of support</li>
+          <li>Smarter Supply Chains: sense of efficiency</li>
+          <li>Automation: sense of agency</li>
+          <li>IoT: augmented senses</li>
+          <li>Virtual Reality: simulating possible futures</li><br /><br />
+
+          <li class="red">What else did we remember/imagine?</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Coming up</h2>
+        <ul>
+          <li><span class="red">Thursday, Dec 3:</span> project presentations</li>
+          <li><span class="red">Thursday, Dec 10:</span> project final report due</li>
+        </ul>
+        <p class="text-medium">Check Brightspace for current instructions, due dates, and other submission details.</p>
+      </section>
+
+      <section>
+        <h2>Questions?</h2>
+      </section>
+
+      <!--
+          VARIABLE CONTENT ENDS
+        -->
+
+      <!--
+          Do not EDIT BELOW ------------------------------------------------------------
+        -->
+
+      <!--
+          CLOSING SLIDE — license
+        -->
+      <section>
+        <h2>License</h2>
+        <ul class="no-bullets text-small">
+          <li>
+            <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+              <img class="no-border" alt="Creative Commons License"
+                src="https://licensebuttons.net/l/by-nc-sa/4.0/80x15.png" />
+            </a><br />
+            <span property="dct:title">Introduction to Agricultural Informatics Course</span> by
+            <a href="https://github.com/ag-informatics/ag-informatics-course" property="cc:attributionName"
+              rel="cc:attributionURL">Ankita Raturi, Purdue University</a>
+            is licensed under a
+            <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons
+              Attribution-NonCommercial-ShareAlike 4.0 International License.</a><br /><br />
+          </li>
+          <li class="align-left">You are free to:
+            <ul class="text-small">
+              <li>Share — copy and redistribute the material in any medium or format</li>
+              <li>Adapt — remix, transform, and build upon the material</li>
+            </ul>
+          </li>
+          <li class="align-left">Under the following terms:
+            <ul class="text-small">
+              <li>Attribution — You must give appropriate credit, provide a link to the license, and indicate if changes
+                were made. You may do so in any reasonable manner, but not in any way that suggests the licensor
+                endorses you or your use.</li>
+              <li>NonCommercial — You may not use the material for commercial purposes.</li>
+              <li>ShareAlike — If you remix, transform, or build upon the material, you must distribute your
+                contributions under the same license as the original.</li>
+              <li>No additional restrictions — You may not apply legal terms or technological measures that legally
+                restrict others from doing anything the license permits.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="../revealjs/dist/reveal.js"></script>
+  <script src="../revealjs/plugin/notes/notes.js"></script>
+  <script src="../revealjs/plugin/markdown/markdown.js"></script>
+  <script src="../revealjs/plugin/highlight/highlight.js"></script>
+  <script>
+    // More info about initialization & config:
+    // - https://revealjs.com/initialization/
+    // - https://revealjs.com/config/
+    Reveal.initialize({
+      hash: true,
+      slideNumber: 'c/t',
+      autoAnimateDuration: 0.5,
+
+      // Learn about plugins: https://revealjs.com/plugins/
+      plugins: [RevealMarkdown, RevealHighlight, RevealNotes]
+    });
+  </script>
+  <!--
+      MERMAID (from Lecture 3.3, 2026-10-01; added to both templates 2026-10-04). Fetched only
+      when the deck has a <pre class="mermaid"> block, so other decks load nothing extra. See the catalog's
+      "diagram from text" slide. Mermaid draws <pre class="mermaid"> blocks in the browser. It can't lay out a diagram on a
+      hidden slide (zero size), so it runs on the slide that is showing, as each slide appears.
+      Version pinned, per Issue #26.
+    -->
+  <style>
+    /* Keep a tall diagram on the slide: reveal lays slides out at 960x700 and scales them. */
+    .reveal pre.mermaid svg {
+      max-height: 520px;
+    }
+  </style>
+  <script type="module">
+    // Only fetch Mermaid when the deck has a diagram, so other decks load nothing extra.
+    if (document.querySelector('pre.mermaid')) {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs');
+      mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
+      const draw = () => {
+        const nodes = Reveal.getCurrentSlide().querySelectorAll('pre.mermaid:not([data-processed])');
+        if (nodes.length) mermaid.run({ nodes });
+      };
+      if (Reveal.isReady()) draw(); else Reveal.on('ready', draw);
+      Reveal.on('slidechanged', draw);
+    }
+  </script>
+</body>
+
+</html>

@@ -55,9 +55,7 @@ You can jump between publicly released modules available in Fall 2026 below. If 
 * [Module 4: Web Applications](module-4-web-applications)
 * [Module 5: User Interfaces](module-5-user-interfaces)
 * [Module 6: Software Engineering](module-6-software-engineering)
-
---- Coming Soon
-* Module 7: Future of Ag Tech
+* [Module 7: Future of Ag Tech](module-7-future-of-ag-tech)
 
 There are four types of graded assessments used across these modules (only labs and lectures are available in this repository):
 * Lectures and in-class activities assess day-to-day engagement with learning materials.
